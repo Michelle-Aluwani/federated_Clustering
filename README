@@ -1,0 +1,66 @@
+# MPI K-Means Project
+
+This project compares a **serial K-means implementation** with a **parallel MPI version** and measures performance (time, accuracy, iterations, and speedup).
+
+---
+
+## Files
+
+- serial_main.c   → Serial K-means implementation
+- par_main.c      → MPI parallel K-means implementation
+- run.sh          → Automated benchmark script
+- Makefile        → Build system
+
+---
+
+## How to Build
+
+Run:
+make
+
+This produces:
+- serial_main
+- par_main
+
+---
+
+## How to Run
+
+Run everything automatically with:
+bash run.sh
+
+This will:
+- Run serial version once
+- Run parallel version using multiple process counts:
+  2, 4, 6, 8, 10, 12, 16
+- Collect results
+- Compute speedup
+- Print summary table
+
+---
+
+## Output
+
+The script prints:
+- Serial runtime, accuracy, iterations
+- Parallel runtime for each process count
+- Speedup compared to serial
+
+It also writes results to:
+results.txt
+
+---
+
+## Manual Run
+
+Serial:
+./serial_main
+
+Parallel (example with 4 processes):
+mpirun -np 4 ./par_main
+
+---
+
+## Clean Build
+
+make clean
